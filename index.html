@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papel 3D - Texto Vertical</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .circulo {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(145deg, #ffdb33, #f2c100);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            perspective: 2500px;
+        }
+
+        .folha-papel {
+            width: 240px;
+            height: 150px;
+            background: #ffffff;
+            margin: -65px 0;
+            position: relative;
+            border-radius: 4px;
+            box-shadow: -10px 10px 20px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+            transition: all 1.1s cubic-bezier(0.19, 1, 0.22, 1);
+            overflow: hidden;
+        }
+
+        /* Estilo do texto */
+        .conteudo {
+            font-size: 13px; /* Aumentado para melhor leitura */
+            color: #222;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.8s ease;
+            transform: rotate(0deg); /* Estado inicial */
+            line-height: 1.4;
+        }
+
+        /* ESTADO NORMAL - 3D */
+        .folha-papel:nth-child(1) { z-index: 3; transform: translateZ(45px) rotateX(48deg) rotateZ(-14deg) translateY(-8px); }
+        .folha-papel:nth-child(2) { z-index: 2; transform: translateZ(25px) rotateX(48deg) rotateZ(-14deg) translateY(0px); }
+        .folha-papel:nth-child(3) { z-index: 1; transform: translateZ(5px) rotateX(48deg) rotateZ(-14deg) translateY(8px); }
+
+        /* HOVER - ABERTURA E GIRO DO TEXTO */
+        .circulo:hover .conteudo {
+            opacity: 1;
+            /* Gira o texto no sentido oposto ao da folha para ficar vertical */
+            transform: rotate(-90deg); 
+            width: 150px; /* Ajusta a largura para caber na altura da folha girada */
+        }
+
+        .circulo:hover .folha-papel:nth-child(1) {
+            transform: translateX(-420px) translateZ(0) rotateX(0deg) rotateZ(90deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .circulo:hover .folha-papel:nth-child(2) {
+            transform: translateX(0) translateZ(100px) rotateX(0deg) rotateZ(90deg) scale(1.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            z-index: 12;
+        }
+
+        .circulo:hover .folha-papel:nth-child(3) {
+            transform: translateX(420px) translateZ(0) rotateX(0deg) rotateZ(90deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            z-index: 9;
+        }
+    </style>
+</head>
+<body>
+    <div class="circulo">
+        <div class="folha-papel">
+            <div class="conteudo">
+                <strong>BIODIVERSIDADE</strong><br>
+                80% das espécies vivem em florestas terrestres.
+            </div>
+        </div>
+        
+        <div class="folha-papel">
+            <div class="conteudo">
+                <strong>OCEANOS</strong><br>
+                Produzem 50% do oxigênio que respiramos.
+            </div>
+        </div>
+
+        <div class="folha-papel">
+            <div class="conteudo">
+                <strong>ÁGUA DOCE</strong><br>
+                Apenas 2,5% da água da Terra é própria para consumo.
+            </div>
+        </div>
+    </div>
+</body>
+</html>```
